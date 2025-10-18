@@ -15,7 +15,6 @@ use std::{
     path::Path,
     str::{self, FromStr},
 };
-use strum::{Display, EnumString};
 
 pub(crate) fn generate(
     template_new_edition: &str,
@@ -216,7 +215,7 @@ pub(crate) struct CargoCompeteConfigTemplate {
 #[serde(rename_all = "kebab-case")]
 pub(crate) struct CargoCompeteConfigTemplateNew {
     #[serde(default, deserialize_with = "deser_option_fromstr")]
-    pub(crate) edition: Option<Edition>,
+    pub(crate) edition: Option<String>,
     #[serde(default, with = "serde_with::rust::display_fromstr")]
     pub(crate) profile: toml_edit::Document,
     #[serde(default, with = "serde_with::rust::display_fromstr")]
@@ -225,16 +224,6 @@ pub(crate) struct CargoCompeteConfigTemplateNew {
     pub(crate) dev_dependencies: toml_edit::Document,
     #[serde(default)]
     pub(crate) copy_files: BTreeMap<Utf8PathBuf, Utf8PathBuf>,
-}
-
-#[derive(Clone, Copy, Debug, EnumString, Display)]
-pub(crate) enum Edition {
-    #[strum(serialize = "2015")]
-    Edition2015,
-    #[strum(serialize = "2018")]
-    Edition2018,
-    #[strum(serialize = "2021")]
-    Edition2021,
 }
 
 fn deser_option_fromstr<'de, D, T>(deserializer: D) -> Result<Option<T>, D::Error>

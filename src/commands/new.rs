@@ -465,7 +465,7 @@ edition = ""
 
     manifest["package"]["name"] = toml_edit::value(group.package_name());
     manifest["package"]["edition"] = toml_edit::value({
-        if let Some(edition) = template_new.edition {
+        if let Some(edition) = &template_new.edition {
             edition.to_string()
         } else {
             shell.warn(format!(
